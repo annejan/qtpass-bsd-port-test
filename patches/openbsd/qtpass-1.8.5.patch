@@ -1,0 +1,22 @@
+Index: Makefile
+===================================================================
+--- Makefile.orig
++++ Makefile
+@@ -2,7 +2,7 @@ COMMENT=	multi-platform GUI for password
+ 
+ GH_ACCOUNT=	IJHack
+ GH_PROJECT=	QtPass
+-GH_TAGNAME=	v1.8.4
++GH_TAGNAME=	v1.8.5
+ PKGNAME=	${DISTNAME:L}
+ 
+ CATEGORIES=	security x11
+Index: distinfo
+===================================================================
+--- distinfo.orig
++++ distinfo
+@@ -1,2 +1,2 @@
+-SHA256 (QtPass-1.8.4.tar.gz) = UjaDFUYr5paONCHq9OTgT6PyvzZlLok3Kky16iipASE=
+-SIZE (QtPass-1.8.4.tar.gz) = 1755558
++SHA256 (QtPass-1.8.5.tar.gz) = UzBHPdkyJGR3YAZ0/l5f7bLmadAav2wskHqUX7oTVus=
++SIZE (QtPass-1.8.5.tar.gz) = 2057810
