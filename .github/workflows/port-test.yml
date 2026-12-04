@@ -77,7 +77,7 @@ jobs:
           echo "patch=$PATCH" >> "$GITHUB_OUTPUT"
           echo "Testing $PATCH against ports/$PORTS_REF"
       - name: Build and test the port in a FreeBSD VM
-        uses: vmactions/freebsd-vm@8b0f1a8fc0ea0def307835c258940ca358fe6480 # v1
+        uses: vmactions/freebsd-vm@811efaaac0668df8bfb8308c3ec997b5ab50037b # v1.6.0
         with:
           release: ${{ matrix.release }}
           arch: ${{ matrix.arch }}
@@ -182,7 +182,7 @@ jobs:
           echo "patch=$PATCH" >> "$GITHUB_OUTPUT"
           echo "Testing $PATCH against ports/$PORTS_REF with poudriere"
       - name: poudriere testport in a FreeBSD VM
-        uses: vmactions/freebsd-vm@8b0f1a8fc0ea0def307835c258940ca358fe6480 # v1
+        uses: vmactions/freebsd-vm@811efaaac0668df8bfb8308c3ec997b5ab50037b # v1.6.0
         with:
           release: ${{ matrix.release }}
           arch: x86_64
@@ -198,6 +198,14 @@ jobs:
             set -e
             freebsd-version
             PATCH="$(pwd)/${{ steps.pick.outputs.patch }}"
+            # Fetch the package set that belongs to the ports branch: with
+            # "latest" under a quarterly tree nothing matches, and poudriere
+            # rebuilds the whole chain (lang/rust, devel/llvm19, Qt6).
+            case "$PORTS_REF" in
+              20[0-9][0-9]Q[1-4]) FETCH_BRANCH=quarterly ;;
+              *) FETCH_BRANCH=latest ;;
+            esac
+            echo "package set: ${FETCH_BRANCH}"
             cat >> /usr/local/etc/poudriere.conf <<CONF
             NO_ZFS=yes
             BASEFS=/usr/local/poudriere
@@ -205,7 +213,7 @@ jobs:
             FREEBSD_HOST=https://download.FreeBSD.org
             USE_TMPFS=no
             ALLOW_MAKE_JOBS=yes
-            PACKAGE_FETCH_BRANCH=latest
+            PACKAGE_FETCH_BRANCH=${FETCH_BRANCH}
             PACKAGE_FETCH_WHITELIST="*"
             PACKAGE_FETCH_BLACKLIST="qtpass"
             CONF
